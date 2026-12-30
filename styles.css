@@ -570,7 +570,7 @@ select {
 }
 
 .rating-field legend,
-.review-field > span {
+.review-field > label {
   display: block;
   margin-bottom: 0.5rem;
   font-weight: 700;
@@ -615,6 +615,13 @@ select {
   padding: 0.85rem;
   background: #0d0d0d;
   color: #fff;
+}
+
+.review-hint {
+  margin: 0.45rem 0 0;
+  color: rgb(255 255 255 / 60%);
+  font-size: 0.78rem;
+  font-weight: 400;
 }
 
 .save-review {

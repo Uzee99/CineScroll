@@ -38,39 +38,46 @@
       </div>
     </header>
 
-    <main id="discover" class="discover-feed app-view" aria-label="Movie discovery feed">
-      <p class="feed-status" id="feed-status" role="status" aria-live="polite"></p>
-    </main>
+    <p class="feed-status" id="feed-status" role="status" aria-live="polite"></p>
 
-    <main id="watchlist" class="watchlist-view app-view" hidden>
-      <section class="watchlist-page">
-        <h1 data-i18n="watchlistTitle">My watchlist</h1>
-        <p id="watchlist-count"></p>
-        <div id="watchlist-grid" class="watchlist-grid"></div>
+    <main id="app-content">
+      <section id="discover" class="discover-feed app-view" aria-label="Movie discovery feed">
       </section>
-    </main>
 
-    <main id="swipe" class="swipe-view app-view" hidden>
-      <section class="swipe-page" aria-labelledby="swipe-title">
-        <h1 id="swipe-title" data-i18n="swipeTitle">Swipe movies</h1>
-        <p id="swipe-instructions" data-i18n="swipeInstructions">
-          Swipe right to save or left to skip.
-        </p>
-        <div id="swipe-deck" class="swipe-deck"></div>
-        <div class="swipe-actions">
-          <button id="skip-movie" class="swipe-button swipe-button--skip" type="button">
-            <span aria-hidden="true">&times;</span>
-            <span data-i18n="skip">Skip</span>
-          </button>
-          <button id="save-movie" class="swipe-button swipe-button--save" type="button">
-            <span aria-hidden="true">♥</span>
-            <span data-i18n="save">Save</span>
-          </button>
+      <section id="watchlist" class="watchlist-view app-view" hidden>
+        <div class="watchlist-page">
+          <h1 data-i18n="watchlistTitle">My watchlist</h1>
+          <p id="watchlist-count"></p>
+          <div id="watchlist-grid" class="watchlist-grid"></div>
+        </div>
+      </section>
+
+      <section id="swipe" class="swipe-view app-view" hidden>
+        <div class="swipe-page" aria-labelledby="swipe-title">
+          <h1 id="swipe-title" data-i18n="swipeTitle">Swipe movies</h1>
+          <p id="swipe-instructions" data-i18n="swipeInstructions">
+            Swipe left or right, or use the buttons below.
+          </p>
+          <div id="swipe-deck" class="swipe-deck" aria-live="polite"></div>
+          <div class="swipe-actions">
+            <button id="skip-movie" class="swipe-button swipe-button--skip" type="button">
+              <span aria-hidden="true">&times;</span>
+              <span data-i18n="skip">Skip</span>
+            </button>
+            <button id="save-movie" class="swipe-button swipe-button--save" type="button">
+              <span aria-hidden="true">♥</span>
+              <span data-i18n="save">Save</span>
+            </button>
+          </div>
         </div>
       </section>
     </main>
 
-    <dialog id="review-dialog" class="review-dialog">
+    <dialog
+      id="review-dialog"
+      class="review-dialog"
+      aria-labelledby="review-title"
+    >
       <form id="review-form">
         <button
           id="close-review"
@@ -87,7 +94,7 @@
         <fieldset class="rating-field">
           <legend data-i18n="yourRating">Your rating</legend>
           <div class="star-rating">
-            <input id="rating-5" name="rating" type="radio" value="5">
+            <input id="rating-5" name="rating" type="radio" value="5" required>
             <label for="rating-5" aria-label="5 stars">★</label>
             <input id="rating-4" name="rating" type="radio" value="4">
             <label for="rating-4" aria-label="4 stars">★</label>
@@ -95,21 +102,25 @@
             <label for="rating-3" aria-label="3 stars">★</label>
             <input id="rating-2" name="rating" type="radio" value="2">
             <label for="rating-2" aria-label="2 stars">★</label>
-            <input id="rating-1" name="rating" type="radio" value="1" required>
+            <input id="rating-1" name="rating" type="radio" value="1">
             <label for="rating-1" aria-label="1 star">★</label>
           </div>
         </fieldset>
 
-        <label class="review-field">
-          <span data-i18n="yourReview">Your review</span>
+        <div class="review-field">
+          <label for="review-text" data-i18n="yourReview">Your review</label>
           <textarea
             id="review-text"
             name="review"
             maxlength="500"
             rows="5"
+            aria-describedby="review-hint"
             data-i18n-placeholder="reviewPlaceholder"
           ></textarea>
-        </label>
+          <p id="review-hint" class="review-hint" data-i18n="reviewHint">
+            Optional · Maximum 500 characters
+          </p>
+        </div>
 
         <button class="save-review" type="submit" data-i18n="saveReview">
           Save review

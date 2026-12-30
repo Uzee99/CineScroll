@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="CineScroll - discover movies with a mobile-first vertical feed."
+    >
+    <title>CineScroll</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="brand" href="#discover" aria-label="CineScroll home">CineScroll</a>
+
+      <div class="header-controls">
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a href="#discover" data-view-link="discover" data-i18n="discover">
+            Discover
+          </a>
+          <a href="#watchlist" data-view-link="watchlist" data-i18n="watchlist">
+            Watchlist
+          </a>
+          <a href="#swipe" data-view-link="swipe" data-i18n="swipe">
+            Swipe
+          </a>
+        </nav>
+
+        <label class="language-picker">
+          <span class="sr-only" data-i18n="languageLabel">Language</span>
+          <select id="language-select" aria-label="Language">
+            <option value="en">English</option>
+            <option value="nl">Nederlands</option>
+            <option value="fr">Français</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main id="discover" class="discover-feed app-view" aria-label="Movie discovery feed">
+      <p class="feed-status" id="feed-status" role="status" aria-live="polite"></p>
+    </main>
+
+    <main id="watchlist" class="watchlist-view app-view" hidden>
+      <section class="watchlist-page">
+        <h1 data-i18n="watchlistTitle">My watchlist</h1>
+        <p id="watchlist-count"></p>
+        <div id="watchlist-grid" class="watchlist-grid"></div>
+      </section>
+    </main>
+
+    <main id="swipe" class="swipe-view app-view" hidden>
+      <section class="swipe-page" aria-labelledby="swipe-title">
+        <h1 id="swipe-title" data-i18n="swipeTitle">Swipe movies</h1>
+        <p id="swipe-instructions" data-i18n="swipeInstructions">
+          Swipe right to save or left to skip.
+        </p>
+        <div id="swipe-deck" class="swipe-deck"></div>
+        <div class="swipe-actions">
+          <button id="skip-movie" class="swipe-button swipe-button--skip" type="button">
+            <span aria-hidden="true">&times;</span>
+            <span data-i18n="skip">Skip</span>
+          </button>
+          <button id="save-movie" class="swipe-button swipe-button--save" type="button">
+            <span aria-hidden="true">♥</span>
+            <span data-i18n="save">Save</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="review-dialog" class="review-dialog">
+      <form id="review-form">
+        <button
+          id="close-review"
+          class="dialog-close"
+          type="button"
+          aria-label="Close"
+          data-i18n-aria="closeReview"
+        >
+          &times;
+        </button>
+
+        <h2 id="review-title"></h2>
+
+        <fieldset class="rating-field">
+          <legend data-i18n="yourRating">Your rating</legend>
+          <div class="star-rating">
+            <input id="rating-5" name="rating" type="radio" value="5">
+            <label for="rating-5" aria-label="5 stars">★</label>
+            <input id="rating-4" name="rating" type="radio" value="4">
+            <label for="rating-4" aria-label="4 stars">★</label>
+            <input id="rating-3" name="rating" type="radio" value="3">
+            <label for="rating-3" aria-label="3 stars">★</label>
+            <input id="rating-2" name="rating" type="radio" value="2">
+            <label for="rating-2" aria-label="2 stars">★</label>
+            <input id="rating-1" name="rating" type="radio" value="1" required>
+            <label for="rating-1" aria-label="1 star">★</label>
+          </div>
+        </fieldset>
+
+        <label class="review-field">
+          <span data-i18n="yourReview">Your review</span>
+          <textarea
+            id="review-text"
+            name="review"
+            maxlength="500"
+            rows="5"
+            data-i18n-placeholder="reviewPlaceholder"
+          ></textarea>
+        </label>
+
+        <button class="save-review" type="submit" data-i18n="saveReview">
+          Save review
+        </button>
+
+        <section class="community-reviews" aria-labelledby="community-title">
+          <h3 id="community-title" data-i18n="communityReviews">
+            Community reviews
+          </h3>
+          <p class="demo-notice" data-i18n="demoReviewsNotice">
+            Fictional demo reviews
+          </p>
+          <div id="community-review-list"></div>
+        </section>
+      </form>
+    </dialog>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

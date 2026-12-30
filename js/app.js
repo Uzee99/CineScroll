@@ -17,6 +17,16 @@ const watchlistCount = document.querySelector("#watchlist-count");
 const swipeDeck = document.querySelector("#swipe-deck");
 const skipMovieButton = document.querySelector("#skip-movie");
 const saveMovieButton = document.querySelector("#save-movie");
+const movieInfoDialog = document.querySelector("#movie-info-dialog");
+const closeMovieInfoButton = document.querySelector("#close-movie-info");
+const movieInfoTitle = document.querySelector("#movie-info-title");
+const movieInfoPoster = document.querySelector("#movie-info-poster");
+const movieInfoDescription = document.querySelector("#movie-info-description");
+const movieInfoYear = document.querySelector("#movie-info-year");
+const movieInfoGenres = document.querySelector("#movie-info-genres");
+const movieInfoActors = document.querySelector("#movie-info-actors");
+const movieInfoDuration = document.querySelector("#movie-info-duration");
+const movieInfoSimilar = document.querySelector("#movie-info-similar");
 
 const savedMovieIds = new Set(readSavedMovies());
 const reviews = readReviews(localStorage);
@@ -27,6 +37,7 @@ let language = normalizeLanguage(
 let swipeQueue = [];
 let swipeCard = null;
 let dragState = null;
+let activeInfoMovie = null;
 
 function readSavedMovies() {
   try {
@@ -44,6 +55,96 @@ function writeSavedMovies() {
     "cinescroll-watchlist",
     JSON.stringify([...savedMovieIds]),
   );
+}
+
+function createInformationButton(movie) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "information-button";
+  button.textContent = "ⓘ";
+  button.setAttribute(
+    "aria-label",
+    translate(language, "movieInformation", { title: movie.title }),
+  );
+  button.addEventListener("pointerdown", (event) => event.stopPropagation());
+  button.addEventListener("click", (event) => {
+    event.stopPropagation();
+    openMovieInformation(movie);
+  });
+  return button;
+}
+
+function formatDuration(runtime) {
+  const minutes = Number.parseInt(runtime, 10);
+  if (!Number.isFinite(minutes)) {
+    return translate(language, "informationUnavailable");
+  }
+
+  const hours = Math.floor(minutes / 60);
+  const remainingMinutes = minutes % 60;
+  return hours > 0
+    ? translate(language, "durationHoursMinutes", {
+        hours,
+        minutes: remainingMinutes,
+      })
+    : translate(language, "durationMinutes", { minutes });
+}
+
+function getSimilarMovies(movie) {
+  return movies
+    .filter((candidate) => candidate.id !== movie.id)
+    .filter((candidate) => candidate.genre === movie.genre)
+    .slice(0, 5);
+}
+
+function openMovieInformation(movie) {
+  activeInfoMovie = movie;
+  movieInfoTitle.textContent = movie.title;
+  movieInfoPoster.replaceChildren();
+
+  if (movie.poster) {
+    const poster = document.createElement("img");
+    poster.src = movie.poster;
+    poster.alt = movie.title;
+    movieInfoPoster.append(poster);
+  } else {
+    const placeholder = document.createElement("span");
+    placeholder.textContent = translate(language, "informationUnavailable");
+    movieInfoPoster.append(placeholder);
+  }
+
+  movieInfoDescription.textContent =
+    movie.description?.[language] ||
+    translate(language, "informationUnavailable");
+  movieInfoYear.textContent =
+    movie.year?.toString() || translate(language, "informationUnavailable");
+  movieInfoGenres.textContent =
+    movie.genre || translate(language, "informationUnavailable");
+  movieInfoActors.textContent =
+    movie.actors?.join(", ") || translate(language, "informationUnavailable");
+  movieInfoDuration.textContent = formatDuration(movie.runtime);
+
+  movieInfoSimilar.replaceChildren();
+  const similarMovies = getSimilarMovies(movie);
+  if (similarMovies.length === 0) {
+    const item = document.createElement("li");
+    item.textContent = translate(language, "informationUnavailable");
+    movieInfoSimilar.append(item);
+  } else {
+    similarMovies.forEach((similarMovie) => {
+      const item = document.createElement("li");
+      item.textContent = similarMovie.title;
+      movieInfoSimilar.append(item);
+    });
+  }
+
+  movieInfoDialog.showModal();
+  closeMovieInfoButton.focus();
+}
+
+function closeMovieInformation() {
+  movieInfoDialog.close();
+  activeInfoMovie = null;
 }
 
 function renderWatchlist() {
@@ -77,6 +178,8 @@ function renderWatchlist() {
     art.className = "swipe-card-art";
     art.textContent = movie.initials;
     art.setAttribute("aria-hidden", "true");
+
+    card.append(createInformationButton(movie));
 
     const title = document.createElement("h2");
     title.textContent = movie.title;
@@ -210,6 +313,7 @@ function renderWatchlist() {
 
     const removeButton = document.createElement("button");
     removeButton.type = "button";
+    removeButton.className = "watchlist-remove";
     removeButton.textContent = "×";
     removeButton.setAttribute(
       "aria-label",
@@ -222,7 +326,7 @@ function renderWatchlist() {
       renderWatchlist();
     });
 
-    card.append(art, title, meta, removeButton);
+    card.append(art, title, meta, createInformationButton(movie), removeButton);
     watchlistGrid.append(card);
   });
 }
@@ -322,6 +426,7 @@ function createCard(movie, index) {
   });
 
   card.append(art, content, position);
+  card.append(createInformationButton(movie));
   return card;
 }
 
@@ -475,6 +580,14 @@ reviewDialog.addEventListener("click", (event) => {
   }
 });
 
+closeMovieInfoButton.addEventListener("click", closeMovieInformation);
+
+movieInfoDialog.addEventListener("click", (event) => {
+  if (event.target === movieInfoDialog) {
+    closeMovieInformation();
+  }
+});
+
 function showStatus(message) {
   feedStatus.textContent = message;
   feedStatus.classList.add("is-visible");
@@ -521,6 +634,10 @@ function applyLanguage() {
       title: activeReviewMovie.title,
     });
     renderCommunityReviews(activeReviewMovie);
+  }
+
+  if (activeInfoMovie) {
+    openMovieInformation(activeInfoMovie);
   }
 
   feed.setAttribute(

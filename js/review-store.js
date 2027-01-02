@@ -17,7 +17,8 @@ export function readReviews(storage) {
           Number.isInteger(review.rating) &&
           review.rating >= 1 &&
           review.rating <= 5 &&
-          typeof review.text === "string",
+          typeof review.text === "string" &&
+          review.text.length <= 500,
       ),
     );
   } catch {
@@ -32,13 +33,27 @@ export function saveReview(storage, movieId, rating, text) {
     !movieId ||
     !Number.isInteger(numericRating) ||
     numericRating < 1 ||
-    numericRating > 5
+    numericRating > 5 ||
+    typeof text !== "string" ||
+    text.trim().length > 500
   ) {
-    throw new TypeError("A movie ID and a whole-number rating from 1 to 5 are required.");
+    throw new TypeError(
+      "A valid movie ID, rating from 1 to 5, and text up to 500 characters are required.",
+    );
+  }
+
+  const cleanText = text.trim();
+  const reviews = readReviews(storage);
+  reviews[movieId] = { rating: numericRating, text: cleanText };
+  storage.setItem(REVIEW_STORAGE_KEY, JSON.stringify(reviews));
+}
+
+export function deleteReview(storage, movieId) {
+  if (!movieId) {
+    throw new TypeError("A movie ID is required.");
   }
 
   const reviews = readReviews(storage);
-  const cleanText = String(text || "").trim().slice(0, 500);
-  reviews[movieId] = { rating: numericRating, text: cleanText };
+  delete reviews[movieId];
   storage.setItem(REVIEW_STORAGE_KEY, JSON.stringify(reviews));
 }

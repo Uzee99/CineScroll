@@ -1,5 +1,855 @@
 export const movies = [
   {
+    id: "nosferatu",
+    title: "Nosferatu",
+    year: 1922,
+    genre: "Horror",
+    runtime: "92 min",
+    initials: "N",
+    color: "#64748b",
+    actors: ["Max Schreck", "Gustav von Wangenheim", "Greta Schröder"],
+    plotThemes: ["vampire", "supernatural", "fear"],
+    sourceUrl: "https://archive.org/details/Nosferatu1922",
+    license: "CC0 1.0 Universal",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    attribution: "F. W. Murnau / Internet Archive",
+    poster: "./media/posters/nosferatu.jpg",
+    clip: {
+      src: "./media/clips/nosferatu-12s.mp4",
+      title: "Nosferatu 12-second clip",
+      license: "CC0 1.0 Universal",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+      credit: "F. W. Murnau / Internet Archive",
+      sourceUrl: "https://archive.org/details/Nosferatu1922",
+    },
+    description: {
+      en: "A sinister vampire arrives in a coastal town, spreading fear and disease while a woman confronts his supernatural influence.",
+      nl: "Een sinistere vampier komt in een kuststad aan, verspreidt angst en ziekte en wordt geconfronteerd door een vrouw.",
+      fr: "Un vampire sinistre arrive dans une ville côtière, répandant peur et maladie tandis qu’une femme affronte son influence surnaturelle.",
+    },
+    communityReviews: [
+      {
+        name: "CinemaFox42",
+        rating: 5,
+        text: {
+          en: "The shadowy atmosphere is wonderfully unsettling. I still think about the castle scenes.",
+          nl: "De schaduwrijke sfeer is prachtig onrustbarend. Ik denk nog steeds aan de kasteelbeelden.",
+          fr: "L’atmosphère ombragée est merveilleusement troublante. Je pense encore aux scènes du château.",
+        },
+      },
+      {
+        name: "MoonlitReel",
+        rating: 4,
+        text: {
+          en: "A quiet, expressive horror film with striking images. The pacing feels old-fashioned but purposeful.",
+          nl: "Een rustige, expressieve horrorfilm met indrukwekkende beelden. Het tempo voelt ouderwets maar doelgericht.",
+          fr: "Un film d’horreur calme et expressif avec des images saisissantes. Le rythme paraît ancien mais intentionnel.",
+        },
+      },
+      {
+        name: "FrameDrifter",
+        rating: 3,
+        text: {
+          en: "The visual style is memorable, although the silent storytelling took me some time to settle into.",
+          nl: "De visuele stijl blijft hangen, hoewel ik even moest wennen aan het stille verhaal.",
+          fr: "Le style visuel est mémorable, même si le récit silencieux m’a demandé un certain temps d’adaptation.",
+        },
+      },
+      {
+        name: "VelvetProjector",
+        rating: 4,
+        text: {
+          en: "Genuinely creepy without needing modern effects. The village scenes create a strong sense of dread.",
+          nl: "Echt griezelig zonder moderne effecten. De dorpsscènes zorgen voor een sterke sfeer van angst.",
+          fr: "Vraiment inquiétant sans effets modernes. Les scènes du village créent une forte impression d’effroi.",
+        },
+      },
+      {
+        name: "StaticStories",
+        rating: 2,
+        text: {
+          en: "I appreciated the history and imagery, but the slow movement did not work for me.",
+          nl: "Ik waardeerde de geschiedenis en beelden, maar het trage tempo werkte niet voor mij.",
+          fr: "J’ai apprécié l’histoire et les images, mais le rythme lent ne m’a pas convaincu.",
+        },
+      },
+      {
+        name: "GhostLight77",
+        rating: 5,
+        text: {
+          en: "The first and final images are haunting. It proves that atmosphere can outlast generations.",
+          nl: "De eerste en laatste beelden blijven hangen. Het bewijst dat sfeer generaties kan overleven.",
+          fr: "Les premières et dernières images sont obsédantes. Elles montrent que l’atmosphère peut traverser les générations.",
+        },
+      },
+    ],
+  },
+  {
+    id: "his-girl-friday",
+    title: "His Girl Friday",
+    year: 1940,
+    genre: "Comedy",
+    runtime: "92 min",
+    initials: "HGF",
+    color: "#f59e0b",
+    actors: ["Cary Grant", "Rosalind Russell", "Ralph Bellamy"],
+    plotThemes: ["journalism", "romance", "workplace"],
+    sourceUrl: "https://archive.org/details/HisGirlFriday",
+    license: "Public Domain",
+    licenseUrl: "https://creativecommons.org/publicdomain/",
+    attribution: "Columbia Pictures Corporation / Internet Archive",
+    poster: "./media/posters/his-girl-friday.jpg",
+    clip: {
+      src: "./media/clips/his-girl-friday-12s.mp4",
+      title: "His Girl Friday 12-second clip",
+      license: "Public Domain",
+      licenseUrl: "https://creativecommons.org/publicdomain/",
+      credit: "Columbia Pictures Corporation / Internet Archive",
+      sourceUrl: "https://archive.org/details/HisGirlFriday",
+    },
+    description: {
+      en: "A newspaper editor tries to prevent his reporter ex-wife from leaving journalism and marrying another man.",
+      nl: "Een krantenredacteur probeert te voorkomen dat zijn ex-vrouw als verslaggever vertrekt om met een andere man te trouwen.",
+      fr: "Un rédacteur en chef tente d’empêcher son ancienne épouse journaliste de quitter le métier pour épouser un autre homme.",
+    },
+    communityReviews: [
+      {
+        name: "PaperPress",
+        rating: 5,
+        text: {
+          en: "Fast dialogue and sharp newsroom energy make this easy to enjoy. Every conversation seems ready to race.",
+          nl: "Snel taalgebruik en scherpe redactiesfeer maken deze film makkelijk leuk. Elk gesprek lijkt klaar om te racen.",
+          fr: "Les dialogues rapides et l’énergie de la rédaction rendent le film agréable. Chaque conversation semble prête à accélérer.",
+        },
+      },
+      {
+        name: "DoubleFeatureDan",
+        rating: 4,
+        text: {
+          en: "The chemistry is lively and the jokes still land. Some exchanges move faster than my ears.",
+          nl: "De chemie is levendig en de grappen landen nog steeds. Sommige gesprekken gaan sneller dan mijn oren.",
+          fr: "La complicité est vive et les plaisanteries fonctionnent encore. Certaines conversations vont plus vite que mes oreilles.",
+        },
+      },
+      {
+        name: "NewsroomNote",
+        rating: 3,
+        text: {
+          en: "A clever premise with plenty of hustle, although I found the romantic subplot a little dated.",
+          nl: "Een slim uitgangspunt vol drukte, hoewel ik de romantische subplot wat gedateerd vond.",
+          fr: "Une idée intelligente pleine d’activité, même si le sous-intrigue romantique m’a paru un peu datée.",
+        },
+      },
+      {
+        name: "CommaChaser",
+        rating: 4,
+        text: {
+          en: "The reporters feel wonderfully chaotic. It is a bright comedy that rewards close attention.",
+          nl: "De verslaggevers voelen heerlijk chaotisch. Het is een vrolijke komedie die aandacht beloont.",
+          fr: "Les journalistes sont délicieusement chaotiques. C’est une comédie lumineuse qui récompense l’attention.",
+        },
+      },
+      {
+        name: "SundayMatinee",
+        rating: 2,
+        text: {
+          en: "The pace was energetic, but I could not connect with the characters or their workplace choices.",
+          nl: "Het tempo was energiek, maar ik kon geen verbinding maken met de personages of hun keuzes op het werk.",
+          fr: "Le rythme était énergique, mais je n’ai pas réussi à me connecter aux personnages ou à leurs choix professionnels.",
+        },
+      },
+      {
+        name: "TypewriterTide",
+        rating: 5,
+        text: {
+          en: "A great showcase of verbal comedy and constant motion. The final newspaper scenes are especially fun.",
+          nl: "Een geweldige show van verbale humor en constante beweging. De laatste krantenbeelden zijn extra leuk.",
+          fr: "Une excellente démonstration de comédie verbale et de mouvement constant. Les dernières scènes de journal sont particulièrement amusantes.",
+        },
+      },
+    ],
+  },
+  {
+    id: "the-general",
+    title: "The General",
+    year: 1926,
+    genre: "Comedy",
+    runtime: "78 min",
+    initials: "TG",
+    color: "#a16207",
+    actors: ["Buster Keaton", "Marion Mack", "Glen Cavender"],
+    plotThemes: ["pursuit", "train", "war"],
+    sourceUrl: "https://archive.org/details/TheGeneral1926",
+    license: "Public Domain Mark 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
+    attribution: "myretroflix.com / Internet Archive",
+    poster: "./media/posters/the-general.jpg",
+    clip: {
+      src: "./media/clips/the-general-12s.mp4",
+      title: "The General 12-second clip",
+      license: "Public Domain Mark 1.0",
+      licenseUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
+      credit: "myretroflix.com / Internet Archive",
+      sourceUrl: "https://archive.org/details/TheGeneral1926",
+    },
+    description: {
+      en: "A railway engineer pursues Union spies who have stolen his train and the woman he loves.",
+      nl: "Een spoorwegmachinist achtervolgt Union-spionnen die zijn trein en de vrouw van wie hij houdt hebben gestolen.",
+      fr: "Un ingénieur ferroviaire poursuit des espions nordistes qui ont volé son train et la femme qu’il aime.",
+    },
+    communityReviews: [
+      {
+        name: "RailroadPixels",
+        rating: 5,
+        text: {
+          en: "The train chases are brilliantly staged. Every movement feels carefully timed.",
+          nl: "De treinachtervolgingen zijn briljant opgezet. Elke beweging lijkt zorgvuldig getimed.",
+          fr: "Les poursuites en train sont brillamment mises en scène. Chaque mouvement semble minutieusement calculé.",
+        },
+      },
+      {
+        name: "SilentCue",
+        rating: 4,
+        text: {
+          en: "A charming silent adventure with impressive physical comedy. The old-time setting adds plenty of character.",
+          nl: "Een charmante stille avontuur met indrukwekkende fysieke humor. De oude setting geeft veel karakter.",
+          fr: "Une charmante aventure silencieuse avec une comédie physique impressionnante. Le décor ancien apporte beaucoup de caractère.",
+        },
+      },
+      {
+        name: "LocomotiveLens",
+        rating: 3,
+        text: {
+          en: "The action scenes are strong, but the romantic thread felt less interesting to me.",
+          nl: "De actiescènes zijn sterk, maar de romantische lijn vond ik minder interessant.",
+          fr: "Les scènes d’action sont solides, mais le fil romantique m’a paru moins intéressant.",
+        },
+      },
+      {
+        name: "AnalogAdventure",
+        rating: 5,
+        text: {
+          en: "It keeps finding creative uses for trains and landscapes. The scale is surprising for a silent film.",
+          nl: "Het blijft creatieve gebruiken voor treinen en landschappen vinden. De schaal is verrassend voor een stille film.",
+          fr: "Il trouve constamment des usages créatifs pour les trains et les paysages. L’échelle est surprenante pour un film muet.",
+        },
+      },
+      {
+        name: "SlowFrameClub",
+        rating: 2,
+        text: {
+          en: "The stunts are notable, yet the story felt too simple and the pacing uneven.",
+          nl: "De stunts zijn opmerkelijk, maar het verhaal voelde te simpel en het tempo wisselend.",
+          fr: "Les cascades sont remarquables, mais l’histoire m’a semblé trop simple et le rythme irrégulier.",
+        },
+      },
+      {
+        name: "BusterButton",
+        rating: 4,
+        text: {
+          en: "A playful adventure built around precise physical jokes. The train remains the real star.",
+          nl: "Een speels avontuur rond precies uitgevoerde fysieke grappen. De trein blijft de echte hoofdrolspeler.",
+          fr: "Une aventure pleine de jeu construite autour de gags physiques précis. Le train reste la vraie vedette.",
+        },
+      },
+    ],
+  },
+  {
+    id: "the-cabinet-of-dr-caligari",
+    title: "The Cabinet of Dr. Caligari",
+    year: 1920,
+    genre: "Horror",
+    runtime: "74 min",
+    initials: "CDC",
+    color: "#7c3aed",
+    actors: ["Werner Krauss", "Conrad Veidt", "Friedrich Feher"],
+    plotThemes: ["mystery", "madness", "sleepwalker"],
+    sourceUrl: "https://archive.org/details/the-cabinet-of-dr.-caligari-1920-esp",
+    license: "Public Domain Mark 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
+    attribution: "Internet Archive",
+    poster: "./media/posters/the-cabinet-of-dr-caligari.jpg",
+    clip: {
+      src: "./media/clips/the-cabinet-of-dr-caligari-12s.mp4",
+      title: "The Cabinet of Dr. Caligari 12-second clip",
+      license: "Public Domain Mark 1.0",
+      licenseUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
+      credit: "Internet Archive",
+      sourceUrl: "https://archive.org/details/the-cabinet-of-dr.-caligari-1920-esp",
+    },
+    description: {
+      en: "A mysterious doctor and his sleepwalker become linked to a series of disturbing crimes in a German town.",
+      nl: "Een mysterieuze dokter en zijn slaapwandelaar worden verbonden aan een reeks verontrustende misdaden in een Duitse stad.",
+      fr: "Un médecin mystérieux et son somnambule sont liés à une série de crimes troublants dans une ville allemande.",
+    },
+    communityReviews: [
+      {
+        name: "ShadowSketch",
+        rating: 5,
+        text: {
+          en: "The crooked sets make every scene feel unstable. Its visual imagination is still striking.",
+          nl: "De scheve decors maken elke scène instabiel. De visuele fantasie blijft indrukwekkend.",
+          fr: "Les décors tordus rendent chaque scène instable. Son imagination visuelle reste saisissante.",
+        },
+      },
+      {
+        name: "GraveyardGrid",
+        rating: 4,
+        text: {
+          en: "A fascinating blend of mystery and expressionist design. The final mood stayed with me.",
+          nl: "Een fascinerende mix van mysterie en expressionistisch design. De slotstemming bleef hangen.",
+          fr: "Un mélange fascinant de mystère et de design expressioniste. L’ambiance finale m’a marqué.",
+        },
+      },
+      {
+        name: "NightArchive",
+        rating: 3,
+        text: {
+          en: "The visuals are memorable, though the storytelling is intentionally difficult to follow.",
+          nl: "De beelden zijn gedenkwaardig, hoewel het verhaal bewust moeilijk te volgen is.",
+          fr: "Les images sont mémorables, même si le récit est volontairement difficile à suivre.",
+        },
+      },
+      {
+        name: "InkAndFrame",
+        rating: 5,
+        text: {
+          en: "Every painted shadow adds tension. This is a brilliant example of atmosphere leading the story.",
+          nl: "Elke geschilderde schaduw voegt spanning toe. Dit is een briljant voorbeeld van sfeer die het verhaal leidt.",
+          fr: "Chaque ombre peinte ajoute du suspense. C’est un superbe exemple d’atmosphère guidant le récit.",
+        },
+      },
+      {
+        name: "LateScreen",
+        rating: 2,
+        text: {
+          en: "I liked the art direction, but the slow reveal and unusual acting never engaged me.",
+          nl: "Ik vond de artdirection mooi, maar de trage onthulling en ongebruikelijke acteerstijl gaven mij weinig.",
+          fr: "J’ai aimé la direction artistique, mais la révélation lente et le jeu inhabituel ne m’ont pas accroché.",
+        },
+      },
+      {
+        name: "DreamPanel",
+        rating: 4,
+        text: {
+          en: "It feels like a nightmare drawn into architecture. The strange look makes it worth watching.",
+          nl: "Het voelt als een nachtmerrie getekend in architectuur. Het vreemde uiterlijk maakt het het kijken waard.",
+          fr: "On dirait un cauchemar dessiné dans l’architecture. Son allure étrange mérite le visionnage.",
+        },
+      },
+    ],
+  },
+  {
+    id: "sherlock-jr",
+    title: "Sherlock Jr.",
+    year: 1924,
+    genre: "Comedy",
+    runtime: "45 min",
+    initials: "SJ",
+    color: "#0891b2",
+    actors: ["Buster Keaton", "Kathryn McGuire", "Joe Keaton"],
+    plotThemes: ["dream", "detective", "cinema"],
+    sourceUrl: "https://archive.org/details/sherlock-jr_202506",
+    license: "Public Domain Mark 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
+    attribution: "Internet Archive",
+    poster: "./media/posters/sherlock-jr.jpg",
+    clip: {
+      src: "./media/clips/sherlock-jr-12s.mp4",
+      title: "Sherlock Jr. 12-second clip",
+      license: "Public Domain Mark 1.0",
+      licenseUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
+      credit: "Internet Archive",
+      sourceUrl: "https://archive.org/details/sherlock-jr_202506",
+    },
+    description: {
+      en: "A projectionist dreams of becoming a detective and enters the movie he is showing to solve a real crime.",
+      nl: "Een projectorbediende droomt ervan detective te worden en stapt de film die hij draait binnen om een echte misdaad op te lossen.",
+      fr: "Un projectionniste rêve de devenir détective et entre dans le film qu’il projette pour résoudre un vrai crime.",
+    },
+    communityReviews: [
+      {
+        name: "RewindRabbit",
+        rating: 5,
+        text: {
+          en: "The jump from theater to screen is inventive and playful. I laughed at how seriously the dream rules were treated.",
+          nl: "De sprong van theater naar scherm is inventief en speels. Ik lachte om hoe serieus de droomregels werden behandeld.",
+          fr: "Le passage du théâtre à l’écran est inventif et ludique. J’ai ri de la façon dont les règles du rêve étaient prises au sérieux.",
+        },
+      },
+      {
+        name: "ProjectionPal",
+        rating: 4,
+        text: {
+          en: "Short, clever and full of visual surprises. A few jokes depend on silent-film timing.",
+          nl: "Kort, slim en vol visuele verrassingen. Sommige grappen hangen af van het tempo van een stille film.",
+          fr: "Court, intelligent et plein de surprises visuelles. Certaines plaisanteries dépendent du rythme du cinéma muet.",
+        },
+      },
+      {
+        name: "ComedyCanister",
+        rating: 3,
+        text: {
+          en: "The dream sequence is fun, but the rest felt uneven beside the visual invention.",
+          nl: "De droomreeks is leuk, maar de rest voelde wisselend naast de visuele inventiviteit.",
+          fr: "La séquence du rêve est amusante, mais le reste m’a paru inégal à côté de l’inventivité visuelle.",
+        },
+      },
+      {
+        name: "FrameJump",
+        rating: 5,
+        text: {
+          en: "The screen-within-a-screen idea is wonderfully executed. It still feels modern.",
+          nl: "Het scherm-in-het-scherm idee is prachtig uitgevoerd. Het voelt nog steeds modern.",
+          fr: "L’idée d’écran dans l’écran est magnifiquement réalisée. Cela paraît encore moderne.",
+        },
+      },
+      {
+        name: "QuietGiggle",
+        rating: 4,
+        text: {
+          en: "There is no need for dialogue to understand the comic rhythm. The chase sequence is especially energetic.",
+          nl: "Er is geen dialoog nodig om het komische ritme te begrijpen. De achtervolgingssequentie is vooral energiek.",
+          fr: "Pas besoin de dialogue pour comprendre le rythme comique. La séquence de poursuite est particulièrement énergique.",
+        },
+      },
+      {
+        name: "OldFilmSnack",
+        rating: 2,
+        text: {
+          en: "The tricks are interesting, but I found the short runtime too slight for a full feature.",
+          nl: "De trucs zijn interessant, maar ik vond de korte speelduur te dun voor een volledige film.",
+          fr: "Les astuces sont intéressantes, mais j’ai trouvé la courte durée trop mince pour un long métrage.",
+        },
+      },
+    ],
+  },
+  {
+    id: "charade",
+    title: "Charade",
+    year: 1963,
+    genre: "Thriller",
+    runtime: "113 min",
+    initials: "C",
+    color: "#dc2626",
+    actors: ["Cary Grant", "Audrey Hepburn", "Walter Matthau"],
+    plotThemes: ["missing money", "mystery", "trust"],
+    sourceUrl: "https://archive.org/details/charade-1963-cary-grant-audrey-hepburn-walter-matthau-1080p-reup",
+    license: "Public Domain Mark 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
+    attribution: "Internet Archive uploader",
+    poster: "./media/posters/charade.jpg",
+    clip: {
+      src: "./media/clips/charade-12s.mp4",
+      title: "Charade 12-second clip",
+      license: "Public Domain Mark 1.0",
+      licenseUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
+      credit: "Internet Archive uploader",
+      sourceUrl: "https://archive.org/details/charade-1963-cary-grant-audrey-hepburn-walter-matthau-1080p-reup",
+    },
+    description: {
+      en: "A woman becomes entangled in a dangerous search for missing money while unsure who she can trust.",
+      nl: "Een vrouw raakt verstrikt in een gevaarlijk zoeken naar vermist geld terwijl ze niet weet wie ze kan vertrouwen.",
+      fr: "Une femme se retrouve mêlée à une dangereuse recherche d’argent disparu sans savoir qui elle peut croire.",
+    },
+    communityReviews: [
+      {
+        name: "ClueCollector",
+        rating: 5,
+        text: {
+          en: "The mystery keeps shifting without becoming confusing. The witty exchanges add welcome lightness.",
+          nl: "Het mysterie verandert steeds zonder verwarrend te worden. De slimme gesprekken geven aangenaam licht.",
+          fr: "Le mystère évolue sans devenir confus. Les échanges spirituels apportent une légèreté bienvenue.",
+        },
+      },
+      {
+        name: "ParisFrame",
+        rating: 4,
+        text: {
+          en: "Paris gives the story a stylish backdrop. I enjoyed guessing who was telling the truth.",
+          nl: "Parijs geeft het verhaal een stijlvolle achtergrond. Ik vond het leuk om te raden wie de waarheid sprak.",
+          fr: "Paris offre au récit un décor élégant. J’ai aimé deviner qui disait la vérité.",
+        },
+      },
+      {
+        name: "PuzzlePocket",
+        rating: 3,
+        text: {
+          en: "A pleasant thriller with a clever setup, although a few twists felt easier to predict than intended.",
+          nl: "Een aangename thriller met een slimme opzet, hoewel enkele twists makkelijker te voorspellen waren.",
+          fr: "Un thriller agréable avec une intrigue astucieuse, même si quelques rebondissements semblaient faciles à prévoir.",
+        },
+      },
+      {
+        name: "VelvetAlibi",
+        rating: 5,
+        text: {
+          en: "It balances danger and romance very smoothly. The changing identities keep the scenes lively.",
+          nl: "Het combineert gevaar en romantiek soepel. De wisselende identiteiten houden de scènes levendig.",
+          fr: "Il équilibre très bien danger et romance. Les identités changeantes rendent les scènes vivantes.",
+        },
+      },
+      {
+        name: "CaféRewind",
+        rating: 2,
+        text: {
+          en: "The setting looked polished, but I struggled to care about the chase for the missing money.",
+          nl: "De setting zag er gepolijst uit, maar ik kon weinig zorg voelen voor de zoektocht naar het verdwenen geld.",
+          fr: "Le décor était soigné, mais j’ai eu du mal à me soucier de la recherche de l’argent disparu.",
+        },
+      },
+      {
+        name: "SecretScene",
+        rating: 4,
+        text: {
+          en: "The uncertain alliances create a fun rhythm. It is most effective when the characters are testing each other.",
+          nl: "De onzekere allianties geven een leuk ritme. Het werkt het sterkst wanneer personages elkaar testen.",
+          fr: "Les alliances incertaines donnent un rythme amusant. Le film est surtout efficace quand les personnages se testent.",
+        },
+      },
+    ],
+  },
+  {
+    id: "the-little-shop-of-horrors",
+    title: "The Little Shop of Horrors",
+    year: 1960,
+    genre: "Horror",
+    runtime: "72 min",
+    initials: "LSH",
+    color: "#65a30d",
+    actors: ["Jonathan Haze", "Jackie Joseph", "Mel Welles"],
+    plotThemes: ["plant", "horror", "comedy"],
+    sourceUrl: "https://archive.org/details/TheLittleShopOfHorrors1960",
+    license: "Public Domain Mark 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
+    attribution: "Internet Archive",
+    poster: "./media/posters/the-little-shop-of-horrors.jpg",
+    clip: {
+      src: "./media/clips/the-little-shop-of-horrors-12s.mp4",
+      title: "The Little Shop of Horrors 12-second clip",
+      license: "Public Domain Mark 1.0",
+      licenseUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
+      credit: "Internet Archive",
+      sourceUrl: "https://archive.org/details/TheLittleShopOfHorrors1960",
+    },
+    description: {
+      en: "A timid florist discovers a strange plant whose appetite causes increasingly serious trouble.",
+      nl: "Een verlegen bloemist ontdekt een vreemde plant waarvan de eetlust steeds grotere problemen veroorzaakt.",
+      fr: "Un fleuriste timide découvre une plante étrange dont l’appétit cause des ennuis de plus en plus graves.",
+    },
+    communityReviews: [
+      {
+        name: "GreenhouseGig",
+        rating: 5,
+        text: {
+          en: "The strange plant is funny and creepy at once. The low-budget effects add to the charm.",
+          nl: "De vreemde plant is tegelijk grappig en griezelig. De goedkope effecten voegen charme toe.",
+          fr: "La plante étrange est à la fois drôle et inquiétante. Les effets modestes ajoutent au charme.",
+        },
+      },
+      {
+        name: "MidnightCompost",
+        rating: 4,
+        text: {
+          en: "A bizarre little comedy with enough dark humor to stay memorable. The florist is easy to root for.",
+          nl: "Een bizarre kleine komedie met genoeg zwarte humor om te blijven hangen. Je steunt graag de bloemist.",
+          fr: "Une petite comédie bizarre avec assez d’humour noir pour rester mémorable. On soutient facilement le fleuriste.",
+        },
+      },
+      {
+        name: "PetalPanic",
+        rating: 3,
+        text: {
+          en: "The plant premise is entertaining, but the middle section felt repetitive.",
+          nl: "Het plantenidee is vermakelijk, maar het middelste deel voelde herhaald.",
+          fr: "Le principe de la plante est amusant, mais la partie centrale m’a semblé répétitive.",
+        },
+      },
+      {
+        name: "BudgetBloom",
+        rating: 4,
+        text: {
+          en: "The handmade look gives it personality. It is wonderfully odd without becoming too serious.",
+          nl: "De handgemaakte uitstraling geeft het karakter. Het is heerlijk vreemd zonder te serieus te worden.",
+          fr: "Le style fait main lui donne du caractère. C’est merveilleusement étrange sans devenir trop sérieux.",
+        },
+      },
+      {
+        name: "HorrorHerb",
+        rating: 2,
+        text: {
+          en: "I liked the central idea, but the acting and pacing did not hold my attention.",
+          nl: "Ik vond het hoofdidee leuk, maar het spel en tempo hielden mijn aandacht niet vast.",
+          fr: "J’ai aimé l’idée centrale, mais le jeu et le rythme n’ont pas retenu mon attention.",
+        },
+      },
+      {
+        name: "CreatureCounter",
+        rating: 5,
+        text: {
+          en: "A compact creature feature with a wicked sense of humor. The plant has real screen presence.",
+          nl: "Een compacte creature-feature met een duivelse humor. De plant heeft echte aanwezigheid op het scherm.",
+          fr: "Un film de créature compact avec un humour malicieux. La plante possède une vraie présence à l’écran.",
+        },
+      },
+    ],
+  },
+  {
+    id: "a-trip-to-the-moon",
+    title: "A Trip to the Moon",
+    year: 1902,
+    genre: "Science Fiction",
+    runtime: "14 min",
+    initials: "TTM",
+    color: "#4f46e5",
+    actors: ["Georges Méliès", "Bleuette Bernon", "François Lallement"],
+    plotThemes: ["space", "moon", "science"],
+    sourceUrl: "https://archive.org/details/a-trip-to-the-moon-19021080p-av1",
+    license: "Public Domain Mark 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
+    attribution: "Internet Archive",
+    poster: "./media/posters/a-trip-to-the-moon.jpg",
+    clip: {
+      src: "./media/clips/a-trip-to-the-moon-12s.mp4",
+      title: "A Trip to the Moon 12-second clip",
+      license: "Public Domain Mark 1.0",
+      licenseUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
+      credit: "Internet Archive",
+      sourceUrl: "https://archive.org/details/a-trip-to-the-moon-19021080p-av1",
+    },
+    description: {
+      en: "Scientists travel to the Moon, encounter strange inhabitants and return with an unexpected discovery.",
+      nl: "Wetenschappers reizen naar de maan, ontmoeten vreemde bewoners en keren terug met een onverwachte ontdekking.",
+      fr: "Des scientifiques voyagent vers la lune, rencontrent d’étranges habitants et reviennent avec une découverte inattendue.",
+    },
+    communityReviews: [
+      {
+        name: "LunarLantern",
+        rating: 5,
+        text: {
+          en: "The lunar scene is iconic for a reason. It remains playful and imaginative.",
+          nl: "De maanscène is om een reden iconisch. Het blijft speels en fantasierijk.",
+          fr: "La scène lunaire est iconique pour une bonne raison. Elle reste ludique et imaginative.",
+        },
+      },
+      {
+        name: "FilmRocket",
+        rating: 4,
+        text: {
+          en: "A short but energetic piece of early science fiction. The handmade sets are full of charm.",
+          nl: "Een korte maar energieke vroeg sciencefictionstuk. De handgemaakte decors zitten vol charme.",
+          fr: "Une œuvre de science-fiction ancienne courte mais énergique. Les décors faits main sont pleins de charme.",
+        },
+      },
+      {
+        name: "OrbitObserver",
+        rating: 3,
+        text: {
+          en: "The famous imagery is excellent, although the story is extremely simple.",
+          nl: "De bekende beelden zijn uitstekend, hoewel het verhaal extreem eenvoudig is.",
+          fr: "Les images célèbres sont excellentes, même si l’histoire est extrêmement simple.",
+        },
+      },
+      {
+        name: "TintedFrame",
+        rating: 5,
+        text: {
+          en: "The color and theatrical staging make it feel like a vivid dream. It is remarkable how much personality appears.",
+          nl: "De kleur en theatrale opzet laten het als een levendige droom aanvoelen. Het is opmerkelijk hoeveel karakter erin zit.",
+          fr: "La couleur et la mise en scène théâtrale donnent l’impression d’un rêve vivant. Il est remarquable de voir tant de personnalité.",
+        },
+      },
+      {
+        name: "MoonArchive",
+        rating: 4,
+        text: {
+          en: "It is brief, joyful and inventive. Watching it helps explain the excitement around early cinema.",
+          nl: "Het is kort, vrolijk en inventief. Het kijken helpt de opwinding rond vroege cinema te begrijpen.",
+          fr: "C’est bref, joyeux et inventif. Le visionnage aide à comprendre l’excitation autour du cinéma ancien.",
+        },
+      },
+      {
+        name: "StaticRocket",
+        rating: 2,
+        text: {
+          en: "I respect the history, but the silent visual jokes did not engage me for long.",
+          nl: "Ik respecteer de geschiedenis, maar de stille visuele grappen hielden mij niet lang betrokken.",
+          fr: "Je respecte l’histoire, mais les blagues visuelles muettes ne m’ont pas longtemps captivé.",
+        },
+      },
+    ],
+  },
+  {
+    id: "plan-9-from-outer-space",
+    title: "Plan 9 from Outer Space",
+    year: 1959,
+    genre: "Science Fiction",
+    runtime: "79 min",
+    initials: "P9",
+    color: "#6d28d9",
+    actors: ["Bela Lugosi", "Vampira", "Tor Johnson"],
+    plotThemes: ["aliens", "undead", "apocalypse"],
+    sourceUrl: "https://archive.org/details/plan-9-from-outer-space-1959-1080p-blu-ray-x-265-10bit-tigole",
+    license: "Public Domain Mark 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
+    attribution: "Internet Archive uploader",
+    poster: "./media/posters/plan-9-from-outer-space.jpg",
+    clip: {
+      src: "./media/clips/plan-9-from-outer-space-12s.mp4",
+      title: "Plan 9 from Outer Space 12-second clip",
+      license: "Public Domain Mark 1.0",
+      licenseUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
+      credit: "Internet Archive uploader",
+      sourceUrl: "https://archive.org/details/plan-9-from-outer-space-1959-1080p-blu-ray-x-265-10bit-tigole",
+    },
+    description: {
+      en: "Aliens resurrect the dead to prevent humanity from developing a dangerous invention.",
+      nl: "Buitenaardse wezens doen de doden herrijzen om de mensheid te stoppen met het ontwikkelen van een gevaarlijke uitvinding.",
+      fr: "Des extraterrestres ressuscitent les morts pour empêcher l’humanité de développer une invention dangereuse.",
+    },
+    communityReviews: [
+      {
+        name: "CosmicBloop",
+        rating: 4,
+        text: {
+          en: "It is awkward, strange and strangely fun. The alien scenes have an unmistakable handmade charm.",
+          nl: "Het is ongemakkelijk, vreemd en vreemd genoeg leuk. De buitenaardse scènes hebben een duidelijke handgemaakte charme.",
+          fr: "C’est maladroit, étrange et étrangement amusant. Les scènes extraterrestres ont un charme artisanal évident.",
+        },
+      },
+      {
+        name: "FlyingSaucerFan",
+        rating: 3,
+        text: {
+          en: "The ideas are entertaining, but the pacing and dialogue can be difficult to take seriously.",
+          nl: "De ideeën zijn vermakelijk, maar het tempo en de dialogen zijn moeilijk serieus te nemen.",
+          fr: "Les idées sont amusantes, mais le rythme et les dialogues sont difficiles à prendre au sérieux.",
+        },
+      },
+      {
+        name: "LateNightSignal",
+        rating: 5,
+        text: {
+          en: "Perfect for a late-night group watch. The odd transitions become part of the fun.",
+          nl: "Perfect voor een late groepsavond. De vreemde overgangen worden deel van het plezier.",
+          fr: "Parfait pour une soirée tardive en groupe. Les transitions étranges deviennent une partie du plaisir.",
+        },
+      },
+      {
+        name: "GraveyardRadio",
+        rating: 2,
+        text: {
+          en: "I laughed at several scenes, but the uneven editing made the full story hard to follow.",
+          nl: "Ik moest om enkele scènes lachen, maar de wisselende montage maakte het verhaal moeilijk te volgen.",
+          fr: "J’ai ri à plusieurs scènes, mais le montage irrégulier a rendu l’histoire difficile à suivre.",
+        },
+      },
+      {
+        name: "MeteorMatt",
+        rating: 4,
+        text: {
+          en: "It has a fearless low-budget imagination. You can see every creative shortcut and that is part of its appeal.",
+          nl: "Het heeft een onbevreesde low-budgetfantasie. Je ziet elke creatieve shortcut en dat maakt het aantrekkelijk.",
+          fr: "Il possède une imagination à petit budget audacieuse. On voit chaque raccourci créatif, et c’est une partie de son charme.",
+        },
+      },
+      {
+        name: "BMovieBeacon",
+        rating: 3,
+        text: {
+          en: "Not every scene works, but the aliens and graveyard mood create a memorable experience.",
+          nl: "Niet elke scène werkt, maar de buitenaardsen en begraafplaatsstemming maken een gedenkwaardige ervaring.",
+          fr: "Toutes les scènes ne fonctionnent pas, mais les extraterrestres et l’ambiance du cimetière créent une expérience mémorable.",
+        },
+      },
+    ],
+  },
+  {
+    id: "night-of-the-living-dead",
+    title: "Night of the Living Dead",
+    year: 1968,
+    genre: "Horror",
+    runtime: "96 min",
+    initials: "NOTLD",
+    color: "#404040",
+    actors: ["Duane Jones", "Judith O'Dea", "Karl Hardman"],
+    plotThemes: ["zombies", "survival", "group"],
+    sourceUrl: "https://archive.org/details/Night_Of_The_Living_Dead_raw_HD_WS",
+    license: "Public Domain Mark 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
+    attribution: "Internet Archive",
+    poster: "./media/posters/night-of-the-living-dead.jpg",
+    clip: {
+      src: "./media/clips/night-of-the-living-dead-12s.mp4",
+      title: "Night of the Living Dead 12-second clip",
+      license: "Public Domain Mark 1.0",
+      licenseUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
+      credit: "Internet Archive",
+      sourceUrl: "https://archive.org/details/Night_Of_The_Living_Dead_raw_HD_WS",
+    },
+    description: {
+      en: "A group of strangers shelters in a farmhouse while the recently dead begin attacking the living.",
+      nl: "Een groep vreemden zoekt beschutting in een boerderij terwijl de pas overleden beginnen de levenden aan te vallen.",
+      fr: "Un groupe d’inconnus se réfugie dans une ferme tandis que les morts récents attaquent les vivants.",
+    },
+    communityReviews: [
+      {
+        name: "SafeHouseSignal",
+        rating: 5,
+        text: {
+          en: "The tension inside the farmhouse is relentless. It shows how fear grows through disagreement.",
+          nl: "De spanning in de boerderij is meedogenloos. Het toont hoe angst groeit door onenigheid.",
+          fr: "La tension dans la ferme est implacable. Elle montre comment la peur grandit grâce aux désaccords.",
+        },
+      },
+      {
+        name: "GrainAndGrit",
+        rating: 4,
+        text: {
+          en: "A rough, intense classic whose limited setting makes every decision feel important.",
+          nl: "Een ruige, intense klassieker waarin elke beslissing belangrijk voelt door de beperkte setting.",
+          fr: "Un classique brut et intense où chaque décision paraît importante grâce au décor limité.",
+        },
+      },
+      {
+        name: "RadioAfterDark",
+        rating: 3,
+        text: {
+          en: "The atmosphere works very well, although the older pacing took me out of a few scenes.",
+          nl: "De sfeer werkt zeer goed, hoewel het oudere tempo mij uit enkele scènes trok.",
+          fr: "L’atmosphère fonctionne très bien, même si le rythme ancien m’a sorti de quelques scènes.",
+        },
+      },
+      {
+        name: "FencePostFilms",
+        rating: 5,
+        text: {
+          en: "The black-and-white imagery feels brutally immediate. The group dynamics are the strongest part.",
+          nl: "De zwart-witbeelden voelen brutaal direct. De groepsdynamiek is het sterkste deel.",
+          fr: "Les images en noir et blanc semblent brutalement immédiates. La dynamique du groupe est le point fort.",
+        },
+      },
+      {
+        name: "StaticShelter",
+        rating: 2,
+        text: {
+          en: "I respected the influence, but the repeated arguments and slow stretches did not engage me.",
+          nl: "Ik respecteerde de invloed, maar de herhaalde ruzies en trage stukken hielden mij niet betrokken.",
+          fr: "Je respecte son influence, mais les disputes répétées et les passages lents ne m’ont pas captivé.",
+        },
+      },
+      {
+        name: "BasementBeacon",
+        rating: 4,
+        text: {
+          en: "The fear comes from both the threat outside and the choices inside. It remains powerful and tense.",
+          nl: "De angst komt zowel van de dreiging buiten als de keuzes binnen. Het blijft krachtig en spannend.",
+          fr: "La peur vient autant de la menace extérieure que des choix intérieurs. Elle reste puissante et tendue.",
+        },
+      },
+    ],
+  },
+  {
     id: "sintel",
     title: "Sintel",
     year: 2010,
@@ -15,6 +865,7 @@ export const movies = [
       credit: "Blender Foundation",
       sourceUrl: "https://studio.blender.org/projects/sintel/",
     },
+    poster: "./media/posters/sintel.jpg",
     description: {
       en: "A young woman searches for a baby dragon in this openly licensed animated short film.",
       nl: "Een jonge vrouw zoekt naar een babydraak in deze open gelicenseerde animatiefilm.",
@@ -30,6 +881,60 @@ export const movies = [
           fr: "Un beau film libre avec un monde animé impressionnant.",
         },
       },
+      {
+        name: "DragonSketch",
+        rating: 4,
+        text: {
+          en: "The search feels personal even without many words. The mountain scenery looks beautiful.",
+          nl: "De zoektocht voelt persoonlijk zonder veel woorden. Het berglandschap ziet er prachtig uit.",
+          fr: "La quête paraît personnelle même avec peu de mots. Les paysages montagneux sont magnifiques.",
+        },
+      },
+      {
+        name: "OpenFrame",
+        rating: 5,
+        text: {
+          en: "A moving animated adventure with confident visual storytelling. The open production adds to its charm.",
+          nl: "Een aangrijpend geanimeerd avontuur met zelfverzekerd visueel verhaal. De open productie versterkt de charme.",
+          fr: "Une aventure animée émouvante avec un récit visuel assuré. La production ouverte ajoute à son charme.",
+        },
+      },
+      {
+        name: "CloudTrail",
+        rating: 3,
+        text: {
+          en: "The world is appealing, although the emotional turns felt a little abrupt.",
+          nl: "De wereld is aantrekkelijk, hoewel de emotionele wendingen een beetje abrupt aanvoelden.",
+          fr: "Le monde est attrayant, même si les tournants émotionnels m’ont paru un peu brusques.",
+        },
+      },
+      {
+        name: "GlacierGlow",
+        rating: 4,
+        text: {
+          en: "There is a strong sense of journey throughout. The creature designs remain memorable.",
+          nl: "Er is een sterk gevoel van reis gedurende de film. De creatuurontwerpen blijven hangen.",
+          fr: "Il y a un fort sentiment de voyage tout au long du film. Les designs des créatures restent mémorables.",
+        },
+      },
+      {
+        name: "StoneWing",
+        rating: 2,
+        text: {
+          en: "The animation shows ambition, but the pacing and central relationship did not fully connect with me.",
+          nl: "De animatie toont ambitie, maar het tempo en de centrale relatie raakten mij niet volledig.",
+          fr: "L’animation montre de l’ambition, mais le rythme et la relation centrale ne m’ont pas totalement touché.",
+        },
+      },
+      {
+        name: "PixelQuest",
+        rating: 5,
+        text: {
+          en: "The landscapes and creature animation make the story feel huge. I enjoyed the quiet moments most.",
+          nl: "De landschappen en creatuuranimatie maken het verhaal groot. Ik genoot het meest van de rustige momenten.",
+          fr: "Les paysages et l’animation des créatures donnent une grande ampleur au récit. J’ai surtout apprécié les moments calmes.",
+        },
+      },
     ],
   },
   {
@@ -40,6 +945,7 @@ export const movies = [
     runtime: "106 min",
     initials: "PL",
     color: "#f43f5e",
+    poster: "./media/posters/past-lives.svg",
     description: {
       en: "Two childhood friends reconnect years later and consider the choices that shaped their lives.",
       nl: "Twee jeugdvrienden ontmoeten elkaar jaren later opnieuw en overdenken hun levenskeuzes.",
@@ -64,6 +970,60 @@ export const movies = [
           fr: "De belles performances et une fin inoubliable.",
         },
       },
+      {
+        name: "TrainWindow",
+        rating: 5,
+        text: {
+          en: "The quiet conversations carry so much feeling. It is tender without becoming overly sentimental.",
+          nl: "De rustige gesprekken dragen zoveel gevoel. Het is teder zonder te sentimenteel te worden.",
+          fr: "Les conversations calmes portent beaucoup d’émotion. C’est tendre sans devenir excessivement sentimental.",
+        },
+      },
+      {
+        name: "SeoulSketch",
+        rating: 4,
+        text: {
+          en: "A thoughtful story about time and distance. The restrained performances made it believable.",
+          nl: "Een doordacht verhaal over tijd en afstand. De ingetogen acteerprestaties maakten het geloofwaardig.",
+          fr: "Une histoire réfléchie sur le temps et la distance. Les performances contenues la rendent crédible.",
+        },
+      },
+      {
+        name: "QuietPlatform",
+        rating: 3,
+        text: {
+          en: "Beautifully acted, though I wished the middle portion had a little more momentum.",
+          nl: "Prachtig gespeeld, hoewel ik gewenst had dat het middendeel wat meer vaart had.",
+          fr: "Magnifiquement interprété, même si j’aurais aimé un peu plus de mouvement au milieu.",
+        },
+      },
+      {
+        name: "MemoryMetro",
+        rating: 5,
+        text: {
+          en: "The changing cities mirror the characters' inner lives. The final scenes feel especially honest.",
+          nl: "De veranderende steden weerspiegelen het innerlijk van de personages. De slotbeelden voelen bijzonder eerlijk.",
+          fr: "Les villes changeantes reflètent la vie intérieure des personnages. Les scènes finales semblent particulièrement honnêtes.",
+        },
+      },
+      {
+        name: "SoftSpoken",
+        rating: 4,
+        text: {
+          en: "It moves gently and trusts silence. I liked how small moments carried the emotional weight.",
+          nl: "Het beweegt zacht en vertrouwt op stilte. Ik hield van hoe kleine momenten het gevoel droegen.",
+          fr: "Il avance doucement et fait confiance au silence. J’ai aimé que les petits moments portent l’émotion.",
+        },
+      },
+      {
+        name: "TwoCities",
+        rating: 2,
+        text: {
+          en: "The performances are good, but the restrained pace made it difficult for me to stay engaged.",
+          nl: "Het spel is goed, maar het ingetogen tempo maakte het moeilijk om betrokken te blijven.",
+          fr: "Les performances sont bonnes, mais le rythme retenu m’a rendu difficile de rester engagé.",
+        },
+      },
     ],
   },
   {
@@ -74,6 +1034,7 @@ export const movies = [
     runtime: "116 min",
     initials: "A",
     color: "#38bdf8",
+    poster: "./media/posters/arrival.svg",
     description: {
       en: "A linguist works to communicate with mysterious visitors and discover their reason for coming.",
       nl: "Een taalkundige probeert mysterieuze bezoekers te begrijpen en hun doel te ontdekken.",
@@ -89,6 +1050,60 @@ export const movies = [
           fr: "Une histoire de science-fiction intelligente qui reste profondément humaine.",
         },
       },
+      {
+        name: "SignalGarden",
+        rating: 5,
+        text: {
+          en: "The language scenes feel thoughtful rather than flashy. The ending gives the whole story new weight.",
+          nl: "De taalscènes voelen doordacht in plaats van opvallend. Het einde geeft het hele verhaal nieuw gewicht.",
+          fr: "Les scènes linguistiques paraissent réfléchies plutôt qu’éblouissantes. La fin donne au récit un nouveau poids.",
+        },
+      },
+      {
+        name: "OrbitalNote",
+        rating: 4,
+        text: {
+          en: "A calm science-fiction film with a patient rhythm. The mystery remains engaging throughout.",
+          nl: "Een rustige sciencefictionfilm met een geduldig tempo. Het mysterie blijft boeiend.",
+          fr: "Un film de science-fiction calme au rythme patient. Le mystère reste captivant.",
+        },
+      },
+      {
+        name: "FirstContactFan",
+        rating: 3,
+        text: {
+          en: "The ideas are strong, although the middle section felt slower than necessary.",
+          nl: "De ideeën zijn sterk, hoewel het middendeel langzamer voelde dan nodig.",
+          fr: "Les idées sont fortes, même si la partie centrale m’a semblé plus lente que nécessaire.",
+        },
+      },
+      {
+        name: "LanguageLight",
+        rating: 5,
+        text: {
+          en: "Communication becomes the emotional center of the film. The visual design supports that beautifully.",
+          nl: "Communicatie wordt het emotionele centrum van de film. Het visuele ontwerp ondersteunt dat prachtig.",
+          fr: "La communication devient le cœur émotionnel du film. Le design visuel soutient cela magnifiquement.",
+        },
+      },
+      {
+        name: "QuietOrbit",
+        rating: 4,
+        text: {
+          en: "It takes time with big questions and never feels rushed. The quiet score fits the mood.",
+          nl: "Het neemt de tijd voor grote vragen en voelt nooit gehaast. De rustige muziek past bij de sfeer.",
+          fr: "Il prend le temps des grandes questions sans jamais paraître pressé. La musique calme correspond à l’ambiance.",
+        },
+      },
+      {
+        name: "LoopReader",
+        rating: 2,
+        text: {
+          en: "I admired the concept, but the deliberate pacing made it hard for me to stay invested.",
+          nl: "Ik bewonderde het concept, maar het bewuste tempo maakte het moeilijk om betrokken te blijven.",
+          fr: "J’ai admiré le concept, mais le rythme volontaire m’a rendu difficile de rester impliqué.",
+        },
+      },
     ],
   },
   {
@@ -99,6 +1114,7 @@ export const movies = [
     runtime: "132 min",
     initials: "P",
     color: "#84cc16",
+    poster: "./media/posters/parasite.svg",
     description: {
       en: "A struggling family enters the orbit of a wealthy household with unexpected consequences.",
       nl: "Een gezin in armoede komt in de wereld van een rijk huishouden terecht.",
@@ -121,6 +1137,60 @@ export const movies = [
           en: "Dark humor and social commentary blend very well.",
           nl: "Zwarte humor en sociale kritiek vormen een sterke combinatie.",
           fr: "Humour noir et commentaire social se mélangent très bien.",
+        },
+      },
+      {
+        name: "StairwayScene",
+        rating: 5,
+        text: {
+          en: "The house layout becomes part of the tension. Every shift in status is handled with precision.",
+          nl: "De indeling van het huis wordt deel van de spanning. Elke verschuiving in status wordt nauwkeurig behandeld.",
+          fr: "La disposition de la maison fait partie de la tension. Chaque changement de statut est traité avec précision.",
+        },
+      },
+      {
+        name: "BasementBeat",
+        rating: 4,
+        text: {
+          en: "Dark comedy and suspense blend naturally. A few scenes are uncomfortable in a purposeful way.",
+          nl: "Zwarte humor en spanning gaan natuurlijk samen. Sommige scènes zijn doelbewust ongemakkelijk.",
+          fr: "Humour noir et suspense se mélangent naturellement. Quelques scènes sont volontairement inconfortables.",
+        },
+      },
+      {
+        name: "TableSet",
+        rating: 3,
+        text: {
+          en: "The setup is clever and the performances are strong, although the tonal shifts felt abrupt.",
+          nl: "De opzet is slim en het spel is sterk, hoewel de toonwisselingen abrupt aanvoelden.",
+          fr: "La mise en place est intelligente et les performances sont fortes, même si les changements de ton semblaient brusques.",
+        },
+      },
+      {
+        name: "HouseGuest",
+        rating: 5,
+        text: {
+          en: "The film keeps changing direction without losing control. The ending feels bleak and carefully built.",
+          nl: "De film verandert voortdurend van richting zonder controle te verliezen. Het einde voelt somber en zorgvuldig gebouwd.",
+          fr: "Le film change constamment de direction sans perdre le contrôle. La fin paraît sombre et soigneusement construite.",
+        },
+      },
+      {
+        name: "WindowWatcher",
+        rating: 4,
+        text: {
+          en: "The visual contrasts make every room tell a story. I kept noticing details on the second viewing.",
+          nl: "De visuele contrasten laten elke kamer een verhaal vertellen. Ik bleef details zien bij een tweede keer.",
+          fr: "Les contrastes visuels donnent une histoire à chaque pièce. J’ai continué à remarquer des détails lors du deuxième visionnage.",
+        },
+      },
+      {
+        name: "RainSignal",
+        rating: 2,
+        text: {
+          en: "The craft is clear, but the characters and sudden violence did not appeal to me.",
+          nl: "Het vakmanschap is duidelijk, maar de personages en plotselinge geweld trokken mij niet.",
+          fr: "Le savoir-faire est évident, mais les personnages et la violence soudaine ne m’ont pas attiré.",
         },
       },
     ],

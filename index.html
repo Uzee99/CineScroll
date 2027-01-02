@@ -12,10 +12,13 @@
   </head>
   <body>
     <header class="app-header">
-      <a class="brand" href="#discover" aria-label="CineScroll home">CineScroll</a>
+      <a class="brand" href="#home" aria-label="CineScroll home">CineScroll</a>
 
       <div class="header-controls">
         <nav class="main-nav" aria-label="Primary navigation">
+          <a href="#home" class="is-active" data-view-link="home" data-i18n="home">
+            Home
+          </a>
           <a href="#discover" data-view-link="discover" data-i18n="discover">
             Discover
           </a>
@@ -41,7 +44,47 @@
     <p class="feed-status" id="feed-status" role="status" aria-live="polite"></p>
 
     <main id="app-content">
-      <section id="discover" class="discover-feed app-view" aria-label="Movie discovery feed">
+      <section id="home" class="home-view app-view">
+        <div class="home-hero">
+          <div class="home-hero-content">
+            <p data-i18n="homeEyebrow">CineScroll collection</p>
+            <h1 data-i18n="homeTitle">Discover a movie for tonight</h1>
+            <p data-i18n="homeSubtitle">
+              Explore a curated collection of open and licensed films.
+            </p>
+          </div>
+        </div>
+
+        <div class="home-content">
+          <label class="home-search">
+            <span class="sr-only" data-i18n="searchMovies">Search movies</span>
+            <input
+              id="home-search"
+              type="search"
+              data-i18n-placeholder="searchMovies"
+              placeholder="Search for a movie..."
+            >
+          </label>
+
+          <section class="home-section" aria-labelledby="home-featured-title">
+            <div class="home-section-heading">
+              <h2 id="home-featured-title" data-i18n="featuredMovies">
+                Featured movies
+              </h2>
+            </div>
+            <div id="home-featured-grid" class="home-movie-grid"></div>
+          </section>
+
+          <section class="home-section" aria-labelledby="home-all-title">
+            <div class="home-section-heading">
+              <h2 id="home-all-title" data-i18n="allMovies">All movies</h2>
+            </div>
+            <div id="home-all-grid" class="home-movie-grid"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="discover" class="discover-feed app-view" aria-label="Movie discovery feed" hidden>
       </section>
 
       <section id="watchlist" class="watchlist-view app-view" hidden>
@@ -126,6 +169,16 @@
           Save review
         </button>
 
+        <button
+          id="delete-review"
+          class="delete-review"
+          type="button"
+          hidden
+          data-i18n="deleteReview"
+        >
+          Delete review
+        </button>
+
         <section class="community-reviews" aria-labelledby="community-title">
           <h3 id="community-title" data-i18n="communityReviews">
             Community reviews
@@ -188,6 +241,6 @@
       </div>
     </dialog>
 
-    <script type="module" src="./js/app.js"></script>
+    <script type="module" src="./js/app.js?v=8"></script>
   </body>
 </html>

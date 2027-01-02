@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1350">
+  <defs>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#f43f5e" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#070707" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#070707"/>
+      <stop offset=".55" stop-color="#261019"/>
+      <stop offset="1" stop-color="#070707"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1350" fill="url(#bg)"/>
+  <circle cx="620" cy="420" r="360" fill="url(#glow)"/>
+  <rect x="70" y="70" width="760" height="1210" rx="18" fill="none" stroke="#ffb4c3" stroke-opacity=".35" stroke-width="3"/>
+  <circle cx="450" cy="610" r="250" fill="none" stroke="#ffb4c3" stroke-opacity=".32" stroke-width="4"/>
+  <path d="M240 610L450 400L660 610L450 820Z" fill="none" stroke="#ffb4c3" stroke-opacity=".28" stroke-width="4"/>
+  <text x="450" y="720" text-anchor="middle" fill="#ffb4c3" fill-opacity=".88" font-family="Arial, sans-serif" font-size="330" font-weight="700">PL</text>
+  <text x="450" y="940" text-anchor="middle" fill="#ffffff" fill-opacity=".92" font-family="Arial, sans-serif" font-size="68" font-weight="700">PAST LIVES</text>
+  <text x="450" y="1010" text-anchor="middle" fill="#ffb4c3" fill-opacity=".78" font-family="Arial, sans-serif" font-size="34" letter-spacing="7">TWO CITIES</text>
+</svg>

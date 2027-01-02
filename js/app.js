@@ -1,15 +1,27 @@
-import { movies } from "./movies.js";
-import { normalizeLanguage, translate } from "./i18n.js";
-import { readReviews, saveReview } from "./review-store.js";
+import { movies } from "./movies.js?v=7";
+import { normalizeLanguage, translate } from "./i18n.js?v=2";
+import {
+  deleteReview,
+  readReviews,
+  saveReview,
+} from "./review-store.js";
+import { getSimilarMovies } from "./similar-movies.js";
+import { parseDurationMinutes } from "./movie-duration.js";
+import { getSwipeCandidates as selectSwipeCandidates } from "./swipe-session.js";
+import { getAudienceScore } from "./audience-scores.js";
 
 const feed = document.querySelector("#discover");
 const languageSelect = document.querySelector("#language-select");
 const feedStatus = document.querySelector("#feed-status");
+const homeFeaturedGrid = document.querySelector("#home-featured-grid");
+const homeAllGrid = document.querySelector("#home-all-grid");
+const homeSearch = document.querySelector("#home-search");
 const reviewDialog = document.querySelector("#review-dialog");
 const reviewForm = document.querySelector("#review-form");
 const reviewTitle = document.querySelector("#review-title");
 const reviewText = document.querySelector("#review-text");
 const closeReviewButton = document.querySelector("#close-review");
+const deleteReviewButton = document.querySelector("#delete-review");
 const communityReviewList = document.querySelector("#community-review-list");
 const watchlistView = document.querySelector("#watchlist");
 const watchlistGrid = document.querySelector("#watchlist-grid");
@@ -37,7 +49,9 @@ let language = normalizeLanguage(
 let swipeQueue = [];
 let swipeCard = null;
 let dragState = null;
+let swipeAnimating = false;
 let activeInfoMovie = null;
+const skippedMovieIds = new Set();
 
 function readSavedMovies() {
   try {
@@ -57,6 +71,79 @@ function writeSavedMovies() {
   );
 }
 
+function findMovieById(movieId) {
+  return movies.find((movie) => movie.id === movieId);
+}
+
+function createHomeMovieCard(movie) {
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = "home-movie-card";
+  card.style.setProperty("--glow", movie.color);
+  card.setAttribute("aria-label", movie.title);
+
+  const artwork = document.createElement("span");
+  artwork.className = "home-movie-art";
+  artwork.setAttribute("aria-hidden", "true");
+
+  if (movie.poster) {
+    const poster = document.createElement("img");
+    poster.src = `${movie.poster}?v=2`;
+    poster.alt = "";
+    artwork.append(poster);
+
+    const posterTitle = document.createElement("span");
+    posterTitle.className = "home-poster-title";
+    posterTitle.textContent = movie.title;
+    artwork.append(posterTitle);
+  } else {
+    artwork.dataset.fallbackPoster = "true";
+  }
+
+  const details = document.createElement("span");
+  details.className = "home-movie-details";
+
+  const title = document.createElement("strong");
+  title.textContent = movie.title;
+
+  const meta = document.createElement("span");
+  meta.textContent = `${movie.year} · ${movie.genre}`;
+
+  details.append(title, meta);
+  card.append(artwork, details);
+  card.addEventListener("click", () => openMovieInformation(movie));
+  return card;
+}
+
+function renderHomeMovies(query = "") {
+  const normalizedQuery = query.trim().toLowerCase();
+  const matchingMovies = movies.filter((movie) =>
+    `${movie.title} ${movie.genre} ${movie.year}`
+      .toLowerCase()
+      .includes(normalizedQuery),
+  );
+
+  homeAllGrid.replaceChildren();
+  homeFeaturedGrid.replaceChildren();
+
+  if (matchingMovies.length === 0) {
+    const emptyMessage = document.createElement("p");
+    emptyMessage.className = "home-empty";
+    emptyMessage.textContent = translate(language, "noSearchResults");
+    homeAllGrid.append(emptyMessage);
+    homeFeaturedGrid.hidden = true;
+    return;
+  }
+
+  homeFeaturedGrid.hidden = false;
+  matchingMovies.slice(0, 6).forEach((movie) => {
+    homeFeaturedGrid.append(createHomeMovieCard(movie));
+  });
+  matchingMovies.forEach((movie) => {
+    homeAllGrid.append(createHomeMovieCard(movie));
+  });
+}
+
 function createInformationButton(movie) {
   const button = document.createElement("button");
   button.type = "button";
@@ -74,9 +161,31 @@ function createInformationButton(movie) {
   return button;
 }
 
+function createDiscoverFloatingButton(movie, labelKey, symbol) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "discover-action-button";
+  button.textContent = symbol;
+  button.setAttribute(
+    "aria-label",
+    translate(language, labelKey, { title: movie.title }),
+  );
+  return button;
+}
+
+function openSimilarMovies(movie) {
+  openMovieInformation(movie);
+  window.requestAnimationFrame(() => {
+    document.querySelector("#similar-movies-title")?.scrollIntoView({
+      block: "center",
+      behavior: "smooth",
+    });
+  });
+}
+
 function formatDuration(runtime) {
-  const minutes = Number.parseInt(runtime, 10);
-  if (!Number.isFinite(minutes)) {
+  const minutes = parseDurationMinutes(runtime);
+  if (minutes === null) {
     return translate(language, "informationUnavailable");
   }
 
@@ -90,15 +199,7 @@ function formatDuration(runtime) {
     : translate(language, "durationMinutes", { minutes });
 }
 
-function getSimilarMovies(movie) {
-  return movies
-    .filter((candidate) => candidate.id !== movie.id)
-    .filter((candidate) => candidate.genre === movie.genre)
-    .slice(0, 5);
-}
-
-function openMovieInformation(movie) {
-  activeInfoMovie = movie;
+function renderMovieInformation(movie) {
   movieInfoTitle.textContent = movie.title;
   movieInfoPoster.replaceChildren();
 
@@ -125,7 +226,7 @@ function openMovieInformation(movie) {
   movieInfoDuration.textContent = formatDuration(movie.runtime);
 
   movieInfoSimilar.replaceChildren();
-  const similarMovies = getSimilarMovies(movie);
+  const similarMovies = getSimilarMovies(movie, movies);
   if (similarMovies.length === 0) {
     const item = document.createElement("li");
     item.textContent = translate(language, "informationUnavailable");
@@ -133,11 +234,23 @@ function openMovieInformation(movie) {
   } else {
     similarMovies.forEach((similarMovie) => {
       const item = document.createElement("li");
-      item.textContent = similarMovie.title;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "similar-movie-button";
+      button.textContent = similarMovie.title;
+      button.addEventListener("click", () => {
+        activeInfoMovie = similarMovie;
+        renderMovieInformation(similarMovie);
+      });
+      item.append(button);
       movieInfoSimilar.append(item);
     });
   }
+}
 
+function openMovieInformation(movie) {
+  activeInfoMovie = movie;
+  renderMovieInformation(movie);
   movieInfoDialog.showModal();
   closeMovieInfoButton.focus();
 }
@@ -145,6 +258,155 @@ function openMovieInformation(movie) {
 function closeMovieInformation() {
   movieInfoDialog.close();
   activeInfoMovie = null;
+}
+
+function getSwipeCandidates() {
+  return selectSwipeCandidates(movies, savedMovieIds, skippedMovieIds);
+}
+
+function createSwipeCard(movie) {
+  const card = document.createElement("article");
+  card.className = "swipe-card";
+  card.dataset.movieId = movie.id;
+  card.style.setProperty("--glow", movie.color);
+  card.setAttribute("aria-label", movie.title);
+
+  const art = document.createElement("div");
+  art.className = "swipe-card-art";
+  art.setAttribute("aria-hidden", "true");
+
+  if (movie.poster) {
+    const poster = document.createElement("img");
+    poster.src = `${movie.poster}?v=2`;
+    poster.alt = "";
+    art.append(poster);
+  } else {
+    art.textContent = movie.initials;
+  }
+
+  card.append(createInformationButton(movie));
+
+  const title = document.createElement("h2");
+  title.textContent = movie.title;
+
+  const meta = document.createElement("p");
+  meta.textContent = `${movie.year} · ${movie.genre} · ${movie.runtime}`;
+
+  card.append(art, title, meta);
+  return card;
+}
+
+function renderNextSwipeCard() {
+  swipeDeck.replaceChildren();
+  swipeCard = null;
+
+  if (swipeQueue.length === 0) {
+    const emptyMessage = document.createElement("p");
+    emptyMessage.className = "swipe-empty";
+    emptyMessage.textContent = translate(language, "noMoreMovies");
+    swipeDeck.append(emptyMessage);
+    skipMovieButton.disabled = true;
+    saveMovieButton.disabled = true;
+    return;
+  }
+
+  skipMovieButton.disabled = false;
+  saveMovieButton.disabled = false;
+  swipeCard = createSwipeCard(swipeQueue[0]);
+  swipeDeck.append(swipeCard);
+  attachSwipePointerEvents(swipeCard);
+}
+
+function resetSwipeQueue() {
+  if (swipeAnimating) {
+    return;
+  }
+
+  swipeQueue = getSwipeCandidates();
+  renderNextSwipeCard();
+}
+
+function animateSwipe(direction) {
+  if (!swipeCard || swipeAnimating) {
+    return;
+  }
+
+  swipeAnimating = true;
+  skipMovieButton.disabled = true;
+  saveMovieButton.disabled = true;
+  const exitingCard = swipeCard;
+  const movie = swipeQueue.shift();
+  const horizontalOffset = direction === "right" ? 120 : -120;
+
+  exitingCard.classList.add("is-exiting");
+  exitingCard.style.setProperty("--swipe-x", `${horizontalOffset}%`);
+
+  window.setTimeout(() => {
+    if (direction === "right") {
+      savedMovieIds.add(movie.id);
+      writeSavedMovies();
+      updateSavedButtons();
+      renderWatchlist();
+      showStatus(translate(language, "swipeSaved", { title: movie.title }));
+    } else {
+      skippedMovieIds.add(movie.id);
+      showStatus(translate(language, "swipeSkipped", { title: movie.title }));
+    }
+
+    renderNextSwipeCard();
+    swipeAnimating = false;
+  }, 220);
+}
+
+function attachSwipePointerEvents(card) {
+  card.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) {
+      return;
+    }
+
+    dragState = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+    };
+    card.setPointerCapture(event.pointerId);
+  });
+
+  card.addEventListener("pointermove", (event) => {
+    if (!dragState || dragState.pointerId !== event.pointerId) {
+      return;
+    }
+
+    const deltaX = event.clientX - dragState.startX;
+    const deltaY = event.clientY - dragState.startY;
+
+    if (Math.abs(deltaX) > Math.abs(deltaY)) {
+      card.style.setProperty("--drag-x", `${deltaX}px`);
+      card.style.setProperty("--drag-rotate", `${deltaX / 18}deg`);
+    }
+  });
+
+  card.addEventListener("pointerup", (event) => {
+    if (!dragState || dragState.pointerId !== event.pointerId) {
+      return;
+    }
+
+    const deltaX = event.clientX - dragState.startX;
+    dragState = null;
+
+    if (Math.abs(deltaX) > 90) {
+      animateSwipe(deltaX > 0 ? "right" : "left");
+    } else {
+      card.style.removeProperty("--drag-x");
+      card.style.removeProperty("--drag-rotate");
+    }
+  });
+
+  card.addEventListener("pointercancel", () => {
+    dragState = null;
+    card.style.removeProperty("--drag-x");
+    card.style.removeProperty("--drag-rotate");
+  });
 }
 
 function renderWatchlist() {
@@ -163,138 +425,6 @@ function renderWatchlist() {
     return;
   }
 
-  function getSwipeCandidates() {
-    return movies.filter((movie) => !savedMovieIds.has(movie.id));
-  }
-
-  function createSwipeCard(movie) {
-    const card = document.createElement("article");
-    card.className = "swipe-card";
-    card.dataset.movieId = movie.id;
-    card.style.setProperty("--glow", movie.color);
-    card.setAttribute("aria-label", movie.title);
-
-    const art = document.createElement("div");
-    art.className = "swipe-card-art";
-    art.textContent = movie.initials;
-    art.setAttribute("aria-hidden", "true");
-
-    card.append(createInformationButton(movie));
-
-    const title = document.createElement("h2");
-    title.textContent = movie.title;
-
-    const meta = document.createElement("p");
-    meta.textContent = `${movie.year} · ${movie.genre} · ${movie.runtime}`;
-
-    card.append(art, title, meta);
-    return card;
-  }
-
-  function renderNextSwipeCard() {
-    swipeDeck.replaceChildren();
-    swipeCard = null;
-
-    if (swipeQueue.length === 0) {
-      const emptyMessage = document.createElement("p");
-      emptyMessage.className = "swipe-empty";
-      emptyMessage.textContent = translate(language, "noMoreMovies");
-      swipeDeck.append(emptyMessage);
-      skipMovieButton.disabled = true;
-      saveMovieButton.disabled = true;
-      return;
-    }
-
-    skipMovieButton.disabled = false;
-    saveMovieButton.disabled = false;
-    swipeCard = createSwipeCard(swipeQueue[0]);
-    swipeDeck.append(swipeCard);
-    attachSwipePointerEvents(swipeCard);
-  }
-
-  function resetSwipeQueue() {
-    swipeQueue = getSwipeCandidates();
-    renderNextSwipeCard();
-  }
-
-  function animateSwipe(direction) {
-    if (!swipeCard) {
-      return;
-    }
-
-    const exitingCard = swipeCard;
-    const movie = swipeQueue.shift();
-    const horizontalOffset = direction === "right" ? 120 : -120;
-
-    exitingCard.classList.add("is-exiting");
-    exitingCard.style.setProperty("--swipe-x", `${horizontalOffset}%`);
-
-    window.setTimeout(() => {
-      if (direction === "right") {
-        savedMovieIds.add(movie.id);
-        writeSavedMovies();
-        updateSavedButtons();
-        renderWatchlist();
-        showStatus(translate(language, "swipeSaved", { title: movie.title }));
-      } else {
-        showStatus(translate(language, "swipeSkipped", { title: movie.title }));
-      }
-
-      renderNextSwipeCard();
-    }, 220);
-  }
-
-  function attachSwipePointerEvents(card) {
-    card.addEventListener("pointerdown", (event) => {
-      if (event.button !== 0) {
-        return;
-      }
-
-      dragState = {
-        pointerId: event.pointerId,
-        startX: event.clientX,
-        startY: event.clientY,
-      };
-      card.setPointerCapture(event.pointerId);
-    });
-
-    card.addEventListener("pointermove", (event) => {
-      if (!dragState || dragState.pointerId !== event.pointerId) {
-        return;
-      }
-
-      const deltaX = event.clientX - dragState.startX;
-      const deltaY = event.clientY - dragState.startY;
-
-      if (Math.abs(deltaX) > Math.abs(deltaY)) {
-        card.style.setProperty("--drag-x", `${deltaX}px`);
-        card.style.setProperty("--drag-rotate", `${deltaX / 18}deg`);
-      }
-    });
-
-    card.addEventListener("pointerup", (event) => {
-      if (!dragState || dragState.pointerId !== event.pointerId) {
-        return;
-      }
-
-      const deltaX = event.clientX - dragState.startX;
-      dragState = null;
-
-      if (Math.abs(deltaX) > 90) {
-        animateSwipe(deltaX > 0 ? "right" : "left");
-      } else {
-        card.style.removeProperty("--drag-x");
-        card.style.removeProperty("--drag-rotate");
-      }
-    });
-
-    card.addEventListener("pointercancel", () => {
-      dragState = null;
-      card.style.removeProperty("--drag-x");
-      card.style.removeProperty("--drag-rotate");
-    });
-  }
-
   savedMovies.forEach((movie) => {
     const card = document.createElement("article");
     card.className = "watchlist-card";
@@ -302,8 +432,16 @@ function renderWatchlist() {
 
     const art = document.createElement("div");
     art.className = "watchlist-art";
-    art.textContent = movie.initials;
     art.setAttribute("aria-hidden", "true");
+
+    if (movie.poster) {
+      const poster = document.createElement("img");
+      poster.src = `${movie.poster}?v=2`;
+      poster.alt = "";
+      art.append(poster);
+    } else {
+      art.textContent = movie.initials;
+    }
 
     const title = document.createElement("h2");
     title.textContent = movie.title;
@@ -333,7 +471,7 @@ function renderWatchlist() {
 
 function createCard(movie, index) {
   const card = document.createElement("article");
-  card.className = "movie-card";
+  card.className = "movie-card movie-slide";
   card.dataset.movieId = movie.id;
   card.style.setProperty("--glow", movie.color);
   card.setAttribute("aria-label", movie.title);
@@ -341,7 +479,15 @@ function createCard(movie, index) {
   const art = document.createElement("div");
   art.className = "movie-art";
   art.setAttribute("aria-hidden", movie.clip ? "false" : "true");
-  art.innerHTML = `<span>${movie.initials}</span>`;
+  const initials = document.createElement("span");
+  initials.textContent = movie.initials;
+  art.append(initials);
+
+  function showVideoFallback() {
+    art.querySelectorAll(".movie-clip, .video-play-button, .clip-credit")
+      .forEach((element) => element.remove());
+    art.replaceChildren(initials);
+  }
 
   if (movie.clip) {
     const video = document.createElement("video");
@@ -352,14 +498,14 @@ function createCard(movie, index) {
     video.loop = true;
     video.playsInline = true;
     video.preload = "metadata";
-    video.controls = true;
+    video.controls = false;
     video.setAttribute("aria-label", movie.clip.title);
     art.replaceChildren(video);
 
     const credit = document.createElement("a");
     credit.className = "clip-credit";
     credit.dataset.clipCredit = movie.id;
-    credit.href = movie.clip.licenseUrl;
+    credit.href = movie.clip.sourceUrl || movie.clip.licenseUrl;
     credit.target = "_blank";
     credit.rel="noreferrer";
     credit.textContent = translate(language, "clipCredit", {
@@ -368,18 +514,47 @@ function createCard(movie, index) {
       license: movie.clip.license,
     });
     art.append(credit);
+
+    const playButton = document.createElement("button");
+    playButton.type = "button";
+    playButton.className = "video-play-button";
+    playButton.setAttribute("aria-label", translate(language, "pauseVideo"));
+    playButton.textContent = "Ⅱ";
+    playButton.addEventListener("click", () => {
+      if (video.paused) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+    video.addEventListener("error", showVideoFallback);
+    video.addEventListener("play", () => {
+      playButton.textContent = "Ⅱ";
+      playButton.setAttribute("aria-label", translate(language, "pauseVideo"));
+    });
+    video.addEventListener("pause", () => {
+      playButton.textContent = "▶";
+      playButton.setAttribute("aria-label", translate(language, "playVideo"));
+    });
+    art.append(playButton);
+  } else {
+    card.dataset.fallback = "cinematic-background";
   }
+
+  const overlay = document.createElement("div");
+  overlay.className = "movie-overlay";
 
   const content = document.createElement("div");
   content.className = "movie-content";
 
   const meta = document.createElement("p");
   meta.className = "movie-meta";
-  meta.innerHTML = `
-    <span>${movie.year}</span>
-    <span>${movie.genre}</span>
-    <span>${movie.runtime}</span>
-  `;
+
+  [movie.year, movie.genre, movie.runtime].forEach((value) => {
+    const detail = document.createElement("span");
+    detail.textContent = value;
+    meta.append(detail);
+  });
 
   const title = document.createElement("h1");
   title.className = "movie-title";
@@ -410,11 +585,19 @@ function createCard(movie, index) {
   reviewButton.textContent = translate(language, "rateAndReview");
   reviewButton.addEventListener("click", () => openReview(movie));
 
+  const audienceScore = document.createElement("span");
+  audienceScore.className = "audience-score";
+  audienceScore.dataset.audienceScore = movie.id;
+  const score = getAudienceScore(movie.id);
+  audienceScore.textContent = score === null
+    ? translate(language, "notRated")
+    : `${translate(language, "demoAudienceScore")} ${score}%`;
+
   const ratingSummary = document.createElement("span");
   ratingSummary.className = "rating-summary";
   ratingSummary.dataset.ratingSummary = movie.id;
 
-  actions.append(saveButton, reviewButton);
+  actions.append(saveButton, reviewButton, audienceScore);
   content.append(meta, title, description, actions);
   content.append(ratingSummary);
 
@@ -426,7 +609,37 @@ function createCard(movie, index) {
   });
 
   card.append(art, content, position);
-  card.append(createInformationButton(movie));
+
+  const floatingActions = document.createElement("div");
+  floatingActions.className = "discover-floating-actions";
+
+  const informationButton = createDiscoverFloatingButton(
+    movie,
+    "movieInformation",
+    "ⓘ",
+  );
+  informationButton.addEventListener("click", () => openMovieInformation(movie));
+
+  const saveActionButton = createDiscoverFloatingButton(
+    movie,
+    "saveMovie",
+    "♥",
+  );
+  saveActionButton.addEventListener("click", () => toggleSavedMovie(movie));
+
+  const similarButton = createDiscoverFloatingButton(
+    movie,
+    "showSimilarMovies",
+    "≋",
+  );
+  similarButton.addEventListener("click", () => openSimilarMovies(movie));
+
+  floatingActions.append(
+    informationButton,
+    saveActionButton,
+    similarButton,
+  );
+  card.append(overlay, floatingActions);
   return card;
 }
 
@@ -471,9 +684,7 @@ function toggleSavedMovie(movie) {
 
 function updateSavedButtons() {
   feed.querySelectorAll("[data-save-movie]").forEach((button) => {
-    const movie = movies.find(
-      (candidate) => candidate.id === button.dataset.saveMovie,
-    );
+    const movie = findMovieById(button.dataset.saveMovie);
     const isSaved = savedMovieIds.has(movie.id);
 
     button.classList.toggle("is-saved", isSaved);
@@ -490,9 +701,7 @@ function updateSavedButtons() {
 
 function updateReviewUi() {
   feed.querySelectorAll("[data-review-movie]").forEach((button) => {
-    const movie = movies.find(
-      (candidate) => candidate.id === button.dataset.reviewMovie,
-    );
+    const movie = findMovieById(button.dataset.reviewMovie);
     button.textContent = translate(language, "rateAndReview");
     button.setAttribute(
       "aria-label",
@@ -508,6 +717,15 @@ function updateReviewUi() {
   });
 }
 
+function updateAudienceScores() {
+  feed.querySelectorAll("[data-audience-score]").forEach((badge) => {
+    const score = getAudienceScore(badge.dataset.audienceScore);
+    badge.textContent = score === null
+      ? translate(language, "notRated")
+      : `${translate(language, "demoAudienceScore")} ${score}%`;
+  });
+}
+
 function openReview(movie) {
   activeReviewMovie = movie;
   const existingReview = reviews[movie.id];
@@ -520,6 +738,8 @@ function openReview(movie) {
   reviewForm.querySelectorAll('input[name="rating"]').forEach((radio) => {
     radio.checked = Number(radio.value) === existingReview?.rating;
   });
+
+  deleteReviewButton.hidden = !existingReview;
 
   renderCommunityReviews(movie);
   reviewDialog.showModal();
@@ -560,7 +780,7 @@ reviewForm.addEventListener("submit", (event) => {
   saveReview(localStorage, activeReviewMovie.id, rating, reviewText.value);
   reviews[activeReviewMovie.id] = {
     rating: Number(rating),
-    text: reviewText.value.trim().slice(0, 500),
+    text: reviewText.value.trim(),
   };
 
   updateReviewUi();
@@ -572,6 +792,26 @@ reviewForm.addEventListener("submit", (event) => {
   closeReview();
 });
 
+deleteReviewButton.addEventListener("click", () => {
+  if (!activeReviewMovie) {
+    return;
+  }
+
+  deleteReview(localStorage, activeReviewMovie.id);
+  delete reviews[activeReviewMovie.id];
+  updateReviewUi();
+  showStatus(
+    translate(language, "reviewDeleted", {
+      title: activeReviewMovie.title,
+    }),
+  );
+  closeReview();
+});
+
+reviewDialog.addEventListener("close", () => {
+  deleteReviewButton.hidden = true;
+});
+
 closeReviewButton.addEventListener("click", closeReview);
 
 reviewDialog.addEventListener("click", (event) => {
@@ -581,6 +821,10 @@ reviewDialog.addEventListener("click", (event) => {
 });
 
 closeMovieInfoButton.addEventListener("click", closeMovieInformation);
+
+movieInfoDialog.addEventListener("close", () => {
+  activeInfoMovie = null;
+});
 
 movieInfoDialog.addEventListener("click", (event) => {
   if (event.target === movieInfoDialog) {
@@ -637,7 +881,7 @@ function applyLanguage() {
   }
 
   if (activeInfoMovie) {
-    openMovieInformation(activeInfoMovie);
+    renderMovieInformation(activeInfoMovie);
   }
 
   feed.setAttribute(
@@ -672,7 +916,9 @@ function applyLanguage() {
 
   updateSavedButtons();
   updateReviewUi();
+  updateAudienceScores();
   renderWatchlist();
+  renderHomeMovies(homeSearch.value);
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     if (element.dataset.i18n === "swipeInstructions") {
       element.textContent = translate(language, "swipeInstructions");
@@ -682,15 +928,28 @@ function applyLanguage() {
 }
 
 languageSelect.addEventListener("change", (event) => {
+  if (swipeAnimating) {
+    event.target.value = language;
+    return;
+  }
+
   language = normalizeLanguage(event.target.value);
   localStorage.setItem("cinescroll-language", language);
   applyLanguage();
+});
+
+homeSearch.addEventListener("input", (event) => {
+  renderHomeMovies(event.target.value);
 });
 
 document.querySelectorAll("[data-view-link]").forEach((link) => {
   link.addEventListener("click", (event) => {
     event.preventDefault();
     const targetView = link.dataset.viewLink;
+
+    if (swipeAnimating) {
+      return;
+    }
 
     document.querySelectorAll(".app-view").forEach((view) => {
       view.hidden = view.id !== targetView;
@@ -719,3 +978,4 @@ movies.forEach((movie, index) => {
 });
 
 applyLanguage();
+renderHomeMovies();
